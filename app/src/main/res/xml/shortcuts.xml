@@ -1,0 +1,8 @@
+<!-- Long-press the app icon: Settings, without the download screen opening (or reading the clipboard). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="settings" android:icon="@drawable/ic_settings"
+        android:shortcutShortLabel="@string/settings">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.boltdl" android:targetClass="dev.boltdl.Settings" />
+    </shortcut>
+</shortcuts>

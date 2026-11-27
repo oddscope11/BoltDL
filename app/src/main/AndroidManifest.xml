@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="BoltDL"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <profileable android:shell="true" />
+        <!-- Opened from the launcher (the clipboard's link) or from a share (the shared one). -->
+        <activity android:name=".Main" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+        <!-- Its own process: the download screen's never loads it, and an update's Python
+             doesn't share a process with the yt-dlp in use. -->
+        <activity android:name=".Settings" android:process=":settings" android:exported="true"
+            android:label="@string/settings" android:configChanges="orientation|screenSize|screenLayout" />
+    </application>
+</manifest>
