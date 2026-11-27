@@ -7,7 +7,7 @@ BoltDL is a minimal, zero-dependency Android video downloader powered by embedde
 ## Features
 
 - **One-step downloads**: Reads the first `http(s)` URL from your clipboard on open, or accepts links via Android's Share sheet.
-- **Fast-path for TikTok & X**: Loads only the matching `yt-dlp` extractors instead of scanning all 1,700+, resolves TikTok short links in Java while Python boots, and falls back to full `yt-dlp` for other sites or embeds.
+- **Auto-learning fast path**: Starts with TikTok and X fast-pathed (loading only their extractors instead of scanning all 1,700+), resolves TikTok short links in Java while Python boots, and automatically learns any other site you download from so future downloads from it take the fast path too. Only your top 3 most-used modules are preloaded at startup.
 - **Direct multi-connection downloads**: Streams directly into Android `MediaStore.Downloads` (no temp file) over up to 4 parallel HTTP Range connections.
 - **Self-updating `yt-dlp`**: Open Settings (gear icon or long-press the app icon) to update `yt-dlp` from `yt-dlp-nightly-builds` with SHA-256 verification and automatic bytecode compilation. Settings runs in its own `:settings` process so it never slows down the download screen.
 - **Tiny & dependency-free**: ~800 lines of Java, C, and Python with no third-party Android/Gradle libraries.
